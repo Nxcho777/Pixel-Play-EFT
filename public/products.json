@@ -1,0 +1,66 @@
+[
+  {
+    "id": 101,
+    "name": "Teclado Logitech K120",
+    "category": "Periféricos",
+    "price": 14990,
+    "image": "/products/k120.png",
+    "description": "Teclado USB de tamaño completo con teclado numérico."
+  },
+  {
+    "id": 102,
+    "name": "Mouse Logitech G203 LIGHTSYNC",
+    "category": "Periféricos",
+    "price": 24990,
+    "image": "/products/g203.png",
+    "description": "Mouse con iluminación RGB y seis botones programables."
+  },
+  {
+    "id": 103,
+    "name": "Audífonos Logitech H390",
+    "category": "Audio",
+    "price": 39990,
+    "image": "/products/h390.png",
+    "description": "Audífonos USB con micrófono con reducción de ruido y controles en el cable."
+  },
+  {
+    "id": 104,
+    "name": "Monitor Samsung T35F de 24 pulgadas",
+    "category": "Pantallas",
+    "price": 119990,
+    "image": "/products/t35f.png",
+    "description": "Pantalla IPS Full HD de 75 Hz con AMD FreeSync."
+  },
+  {
+    "id": 105,
+    "name": "Webcam Logitech C920s Pro HD",
+    "category": "Periféricos",
+    "price": 49990,
+    "image": "/products/c920s.png",
+    "description": "Videollamadas en Full HD, micrófonos estéreo y tapa de privacidad."
+  },
+  {
+    "id": 106,
+    "name": "Parlantes Logitech Z207",
+    "category": "Audio",
+    "price": 59990,
+    "image": "/products/z207.png",
+    "description": "Parlantes estéreo de escritorio con Bluetooth y entrada de 3,5 mm."
+  },
+  {
+    "id": 107,
+    "name": "Soporte plegable UGREEN 15925",
+    "category": "Accesorios",
+    "price": 28990,
+    "image": "/products/ugreen-15925.png",
+    "description": "Soporte de aluminio con altura ajustable para notebooks de hasta 17,3 pulgadas."
+  },
+  {
+    "id": 108,
+    "name": "Hub USB-C UGREEN Revodok 107",
+    "category": "Accesorios",
+    "price": 34990,
+    "image": "/products/revodok-107.png",
+    "description": "Adaptador de siete puertos con HDMI 4K, Ethernet y lector SD y microSD."
+  }
+]

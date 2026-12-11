@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+
+# Backend
+target/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
