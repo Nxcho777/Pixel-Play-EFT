@@ -45,6 +45,28 @@ $env:PIXEL_ADMIN_PASSWORD = Read-Host "Define una contraseña local de al menos 
 .\mvnw.cmd spring-boot:run
 ```
 
+### Configuración obligatoria de credenciales antes de iniciar el backend
+
+Como medida de seguridad, el sistema Pixel & Play no almacena contraseñas de administración directamente en el código fuente ni en el repositorio de GitHub.
+
+Antes de iniciar Spring Boot, se deben configurar las variables de entorno correspondientes al usuario y a la contraseña del administrador.
+
+Desde una terminal PowerShell, ubicada en la raíz del proyecto, ejecutar:
+
+```powershell
+cd backend
+$env:PIXEL_ADMIN_USER = "admin"
+$env:PIXEL_ADMIN_PASSWORD = Read-Host "Contraseña de administrador"
+.\mvnw.cmd spring-boot:run
+```
+La contraseña debe contener al menos 12 caracteres y no superar los 72 bytes en UTF-8.
+
+La configuración de la contraseña es obligatoria. Si no se establece correctamente, Spring Boot impedirá el inicio del backend. El nombre de usuario predeterminado es `admin`.
+
+Estas credenciales deberán configurarse en la misma terminal desde la cual se inicia el servidor. Posteriormente, podrán utilizarse para acceder al panel de administración de la aplicación web.
+
+Este mecanismo evita almacenar contraseñas fijas en el código fuente y permite que cada persona que ejecute el proyecto configure sus propias credenciales de administración.
+
 Elige una contraseña de demostración, no una personal, máximo 72 bytes UTF-8. No compartas ni subas esa contraseña. Es obligatoria y permanece en la terminal actual. Si tienes Maven instalado, puedes usar `mvn spring-boot:run`. Espera a que aparezca `Started PixelPlayApplication`. Puerto 8083. Se creará `backend/pixelplay.db`; los ocho productos de EV2 se cargan una sola vez, conservando sus IDs, imágenes y precios originales. Mantén la terminal abierta.
 
 ## 4. Iniciar el frontend
