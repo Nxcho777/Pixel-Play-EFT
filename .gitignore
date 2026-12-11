@@ -16,4 +16,4 @@ target/
 !.env.example
 
 # Archivos temporales
-*.log
+*.log 
