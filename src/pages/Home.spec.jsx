@@ -1,21 +1,22 @@
 import Home from './Home';
+import api from '../services/apiClient';
+jest.mock('../services/apiClient',()=>({__esModule:true,default:{get:jest.fn()}}));
 import {
   renderApp,
   typeInto,
   click,
   cleanup,
-  fakeResponse,
   SAMPLE_PRODUCTS,
 } from '../__tests__/helpers';
 
-describe('Página Home (mock de fetch, estados y filtro)', () => {
+describe('Página Home (mock de Axios, estados y filtro)', () => {
   beforeEach(() => {
     localStorage.clear();
   });
   afterEach(async () => { await cleanup(); jest.restoreAllMocks(); });
 
   it('filtra los productos al escribir en el buscador', async () => {
-    jest.spyOn(window, 'fetch').mockReturnValue(fakeResponse(SAMPLE_PRODUCTS));
+    api.get.mockResolvedValue({data:SAMPLE_PRODUCTS});
     const container = await renderApp(<Home />);
     await typeInto(container.querySelector('input[type="search"]'), 'mouse');
     const titles = [...container.querySelectorAll('.card-title')].map((t) => t.textContent);
@@ -23,7 +24,7 @@ describe('Página Home (mock de fetch, estados y filtro)', () => {
   });
 
   it('muestra una alerta de error cuando el servicio falla', async () => {
-    jest.spyOn(window, 'fetch').mockReturnValue(fakeResponse(null, false));
+    api.get.mockRejectedValue(new Error('Sin conexión')); 
     const container = await renderApp(<Home />);
     const alert = container.querySelector('.alert-danger');
     expect(alert).not.toBeNull();

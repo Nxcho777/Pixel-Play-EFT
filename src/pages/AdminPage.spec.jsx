@@ -1,0 +1,15 @@
+import AdminPage from './AdminPage';
+import { render, typeInto, click, submit, cleanup } from '../__tests__/helpers';
+import { getProducts, createProduct, updateProduct, deleteProduct } from '../services/productService';
+jest.mock('../services/productService',()=>({getProducts:jest.fn(),createProduct:jest.fn(),updateProduct:jest.fn(),deleteProduct:jest.fn()}));
+const p={id:101,name:'Teclado de prueba',category:'Periféricos',price:10000,image:'/products/k120.png',description:'Teclado USB'};
+const {id,...payload}=p;
+beforeEach(()=>getProducts.mockResolvedValue([p]));
+afterEach(cleanup);
+async function fill(c){await typeInto(c.querySelector('#product-name'),'Producto nuevo');await typeInto(c.querySelector('#product-category'),'Accesorios');await typeInto(c.querySelector('#product-price'),'20000');await typeInto(c.querySelector('#product-description'),'Descripción nueva');}
+it('muestra los productos obtenidos de la API',async()=>{const c=await render(<AdminPage/>);expect(c.querySelector('tbody').textContent).toContain(p.name);});
+it('impide guardar un formulario vacío',async()=>{const c=await render(<AdminPage/>);await submit(c.querySelector('form'));expect(createProduct).not.toHaveBeenCalled();expect(c.querySelector('#product-name').classList.contains('is-invalid')).toBe(true);});
+it('crea un producto válido y lo agrega a la tabla',async()=>{createProduct.mockResolvedValue({id:102,name:'Producto nuevo',category:'Accesorios',price:20000,image:'/products/placeholder.svg',description:'Descripción nueva'});const c=await render(<AdminPage/>);await fill(c);await submit(c.querySelector('form'));expect(createProduct).toHaveBeenCalledWith({name:'Producto nuevo',category:'Accesorios',price:20000,image:'/products/placeholder.svg',description:'Descripción nueva'});expect(c.querySelector('tbody').textContent).toContain('Producto nuevo');});
+it('edita un registro existente',async()=>{updateProduct.mockResolvedValue({...p,price:22000});const c=await render(<AdminPage/>);await click(c.querySelector('[aria-label="Editar Teclado de prueba"]'));await typeInto(c.querySelector('#product-price'),'22000');await submit(c.querySelector('form'));expect(updateProduct).toHaveBeenCalledWith(101,{...payload,price:22000});expect(c.querySelector('tbody').textContent).toContain('22.000');});
+it('elimina el producto después de confirmar',async()=>{jest.spyOn(window,'confirm').mockReturnValue(true);deleteProduct.mockResolvedValue();const c=await render(<AdminPage/>);await click(c.querySelector('[aria-label="Eliminar Teclado de prueba"]'));expect(deleteProduct).toHaveBeenCalledWith(101);expect(c.querySelector('tbody').textContent).not.toContain(p.name);});
+it('conserva los datos si el usuario cancela la eliminación',async()=>{jest.spyOn(window,'confirm').mockReturnValue(false);const c=await render(<AdminPage/>);await click(c.querySelector('[aria-label="Eliminar Teclado de prueba"]'));expect(deleteProduct).not.toHaveBeenCalled();expect(c.querySelector('tbody').textContent).toContain(p.name);});
