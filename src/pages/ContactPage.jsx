@@ -1,3 +1,4 @@
+import { sendContact } from '../services/productService';
 import ContactForm from '../components/ContactForm';
 
 export default function ContactPage() {
@@ -6,7 +7,7 @@ export default function ContactPage() {
       <div className="col-12 col-md-8 col-lg-6">
         <div className="pixel-contact-panel">
           <h1 className="h3 mb-4 pixel-section-title">Contacto</h1>
-          <ContactForm onSubmit={(data) => console.log('Mensaje recibido:', data)} />
+          <ContactForm onSubmit={sendContact} />
         </div>
       </div>
     </div>

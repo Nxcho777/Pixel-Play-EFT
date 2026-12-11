@@ -1,3 +1,7 @@
+import { Container } from 'react-bootstrap';
+import LoginPage from './pages/LoginPage';
+import AdminPage from './pages/AdminPage';
+import ProtectedRoute from './components/ProtectedRoute';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -10,14 +14,16 @@ export default function App() {
   return (
     <>
       <Navbar cartCount={count} />
-      <main className="container py-4">
+      <Container as="main" className="py-4">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/carrito" element={<CartPage />} />
           <Route path="/contacto" element={<ContactPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/admin" element={<ProtectedRoute><AdminPage /></ProtectedRoute>} />
           <Route path="*" element={<p className="text-center">Página no encontrada.</p>} />
         </Routes>
-      </main>
+      </Container>
       <footer className="pixel-footer">
         <strong>Pixel &amp; Play</strong> <span>· Jugamos con creatividad y responsabilidad</span>
       </footer>
