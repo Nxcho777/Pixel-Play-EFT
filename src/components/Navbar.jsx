@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { Badge } from 'react-bootstrap';
+import { useAuth } from '../context/AuthContext';
 
 // Props: cartCount (number). Estado interno: isOpen (menú hamburguesa en móvil).
 export default function Navbar({ cartCount = 0 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const auth = useAuth();
+  const [error,setError]=useState('');
   const linkClass = ({ isActive }) => `nav-link${isActive ? ' active' : ''}`;
 
   return (
@@ -36,12 +40,15 @@ export default function Navbar({ cartCount = 0 }) {
             <li className="nav-item">
               <NavLink className={linkClass} to="/carrito">
                 Carrito{' '}
-                <span className="badge bg-warning text-dark" data-testid="cart-badge">
+                <Badge bg="warning" text="dark" data-testid="cart-badge">
                   {cartCount}
-                </span>
+                </Badge>
               </NavLink>
             </li>
+            <li className="nav-item"><NavLink className={linkClass} to="/admin">Administración</NavLink></li>
+            {auth?.user && <li className="nav-item"><button className="btn btn-outline-light ms-md-2" onClick={async()=>{try{await auth.logout();setError('');}catch(e){setError(e.message);}}}>Cerrar sesión</button></li>}
           </ul>
+          {error && <p role="alert" className="mb-0 text-white">{error}</p>}
         </div>
       </div>
     </nav>

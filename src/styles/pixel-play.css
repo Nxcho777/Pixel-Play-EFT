@@ -87,3 +87,7 @@ input[type='search'] { min-height: 47px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Panel administrativo: conserva los colores de la EV2. */
+.form-select { color: var(--pixel-graphite); background-color: var(--pixel-white); }
+.table-responsive { max-width: 100%; }
