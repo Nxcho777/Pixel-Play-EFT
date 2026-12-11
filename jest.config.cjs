@@ -1,5 +1,6 @@
 module.exports = {
   testEnvironment: 'jsdom',
+  testEnvironmentOptions: { customExportConditions: ['node', 'node-addons'] },
   testMatch: ['<rootDir>/src/**/*.spec.js', '<rootDir>/src/**/*.spec.jsx'],
   transform: { '^.+\\.[jt]sx?$': 'babel-jest' },
   clearMocks: true,
